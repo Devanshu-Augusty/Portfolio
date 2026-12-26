@@ -5,12 +5,7 @@ import Reveal from "./Reveal";
 const experience = [
   {
     company: "Mile9",
-    period: "Jan 2026 - Present",
-    description: "Software Engineer",
-  },
-  {
-    company: "Mile9",
-    period: "May 2024 - Dec 2025",
+    period: "May 2024 - Nov 2026",
     description: "Associate Software Engineer",
   },
   {
