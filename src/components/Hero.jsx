@@ -11,17 +11,7 @@ import { SiExpress } from "react-icons/si";
 import { motion } from "framer-motion";
 import profilePic from "../assets/goku.jpg";
 import resume from "../assets/Devanshu_Augusty_Resume.pdf";
-
-const CAREER_START = new Date(2023, 9, 1); // Oct 2023
-
-// Years since CAREER_START, rounded down to the nearest half year (3, 3.5, 4, ...)
-const getYearsOfExperience = () => {
-  const now = new Date();
-  const months =
-    (now.getFullYear() - CAREER_START.getFullYear()) * 12 +
-    (now.getMonth() - CAREER_START.getMonth());
-  return Math.floor(months / 6) / 2;
-};
+import { getYearsOfExperience } from "../utils/experience";
 
 const Hero = () => {
   return (

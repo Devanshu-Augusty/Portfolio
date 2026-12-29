@@ -1,6 +1,5 @@
-import React from "react";
 import youtube from "../assets/youtube.png";
-import netflix_ui from "../assets/netflix_ui.png";
+import zentry from "../assets/zentry.png";
 import notes from "../assets/notes.png";
 import payon from "../assets/payon.png";
 import { AiOutlineGithub } from "react-icons/ai";
@@ -18,6 +17,16 @@ const projects = [
     },
   },
   {
+    title: "Zentry Inspired Gaming Site",
+    img: zentry,
+    description:
+      "An immersive gaming landing page inspired by Zentry's visual style and interactions. Built as an independent frontend project to explore cinematic visuals, motion, and interactive web experiences.",
+    links: {
+      site: "https://zentry-inspired-gaming-site.vercel.app/",
+      github: "https://github.com/Devanshu-Augusty/zentry-inspired-gaming-site",
+    },
+  },
+  {
     title: "YouTube Clone",
     img: youtube,
     description:
@@ -25,16 +34,6 @@ const projects = [
     links: {
       site: "https://youtube-clone-devanshu.netlify.app/",
       github: "https://github.com/Devanshu-Augusty/YouTube-Clone",
-    },
-  },
-  {
-    title: "Netflix UI Clone",
-    img: netflix_ui,
-    description:
-      "A Netflix UI clone built using ReactJS and Tailwind CSS. Responsive design for various screen sizes.",
-    links: {
-      site: "https://netflix-clone-devanshu.vercel.app/",
-      github: "https://github.com/Devanshu-Augusty/netflix-clone",
     },
   },
   {
@@ -54,9 +53,8 @@ const Projects = () => {
     <div className="max-w-[1000px] mx-auto p-6 md:my-20" id="projects">
       <h2 className="text-3xl font-bold text-gray-200 mb-8">Projects</h2>
       {projects.map((project, index) => (
-        <Reveal>
+        <Reveal key={project.title}>
           <div
-            key={index}
             className={`flex flex-col md:flex-row ${
               index % 2 !== 0 ? "md:flex-row-reverse" : ""
             } mb-12`}
@@ -65,7 +63,11 @@ const Projects = () => {
               <img
                 src={project.img}
                 alt={project.title}
-                className="w-full h-full object-cover rounded-lg shadow-lg"
+                className={`w-full h-full rounded-lg shadow-lg ${
+                  project.title === "Zentry Inspired Gaming Site"
+                    ? "object-contain bg-slate-900"
+                    : "object-cover"
+                }`}
               />
             </div>
             <div className="w-full md:w-1/2 p-4 flex flex-col justify-center">

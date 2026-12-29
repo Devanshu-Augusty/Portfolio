@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import toast from "react-hot-toast";
 import Reveal from "./Reveal";
+import { getYearsOfExperience } from "../utils/experience";
 
 const Contact = () => {
   const contactAccessKey = import.meta.env.VITE_CONTACT_ACCESS_KEY || 0;
@@ -76,7 +77,8 @@ const Contact = () => {
 
               <div className="bg-gray-800/40 p-4 rounded-lg">
                 <h3 className="md:text-4xl text-2xl font-semibold text-white">
-                  1<span>+</span>
+                  {getYearsOfExperience()}
+                  <span>+</span>
                 </h3>
                 <p className="text-xs md:text-base">
                   <span>Year of experience</span>
